@@ -1,1 +1,0 @@
-function copyCode(button){const code=button.closest('.codebox').querySelector('code').innerText;navigator.clipboard.writeText(code).then(()=>{const old=button.innerText;button.innerText='Copied';setTimeout(()=>button.innerText=old,1200)})}

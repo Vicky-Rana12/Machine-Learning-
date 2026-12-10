@@ -1,21 +1,19 @@
-# Machine Learning Laboratory Website
+# IT-593 Machine Learning Laboratory
 
-A GitHub Pages-ready static website organizing the two experiment collections in the repository.
+## Experiments
 
-## Website structure
-
-- `index.html` — homepage with clickable experiment cards
-- `experiments/` — individual pages for the original Experiment-1 to Experiment-6 folders
-- `notebook-experiments/` — individual pages for Experiments 5 to 15 from `script.ipynb`
-- `assets/` — shared CSS and JavaScript
-- `source/` — original source files from the uploaded repository archive
-
-## Publish with GitHub Pages
-
-1. Upload the contents of this folder to the root of your existing GitHub repository.
-2. Open repository **Settings → Pages**.
-3. Under Build and deployment, choose **Deploy from a branch**.
-4. Select branch `main` and folder `/ (root)`, then save.
-5. Wait for GitHub Pages to publish the site.
-
-The site is static HTML/CSS/JavaScript and does not need a build command.
+- [Experiment 1](./Experiment-1/)
+- [Experiment 2](./Experiment-2/)
+- [Experiment 3](./Experiment-3/)
+- [Experiment 4](./Experiment-4/)
+- [Experiment 5: Logistic Regression](./Experiment-5/README.md)
+- [Experiment 6: Decision Tree Classification](./Experiment-6/README.md)
+- [Experiment 7: KNN, Naive Bayes and SVM](./Experiment-7/README.md)
+- [Experiment 8: K-Means Clustering](./Experiment-8/README.md)
+- [Experiment 9: Hierarchical Clustering](./Experiment-9/README.md)
+- [Experiment 10: Principal Component Analysis](./Experiment-10/README.md)
+- [Experiment 11: Model Evaluation and Cross-Validation](./Experiment-11/README.md)
+- [Experiment 12: Ensemble Learning](./Experiment-12/README.md)
+- [Experiment 13: Hyperparameter Tuning using Grid Search](./Experiment-13/README.md)
+- [Experiment 14: Introduction to Neural Networks](./Experiment-14/README.md)
+- [Experiment 15: Mini-Project / Integrated Case Study](./Experiment-15/README.md)
