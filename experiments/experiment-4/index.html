@@ -1,0 +1,166 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Machine Learning Laboratory experiments and Python programs"><title>Experiment 4: Regression Models | Machine Learning Lab</title><link rel="stylesheet" href="../../assets/style.css"></head><body><header class="top"><a class="brand" href="../../index.html">ML LABORATORY</a><nav><a href="../../index.html">Home</a><a href="../../index.html#repository">Experiments 1–6</a><a href="../../index.html#notebook">Experiments 5–15</a></nav></header><section class="pagehead"><div class="wrap"><div class="crumb"><a href="../../index.html">Home</a> / Repository experiments / Experiment 4</div><span class="num">EXPERIMENT 4</span><h1>Regression Models</h1><p>Study regression using the provided linear, multiple and polynomial regression programs.</p></div></section><div class="content"><main class="maincol"><section class="panel"><h2>Overview</h2><p>Study regression using the provided linear, multiple and polynomial regression programs.</p><p class="note">The programs below are taken from your original Experiment-4 folder. Comments have been removed to keep the code clean; the program logic is retained.</p></section><section class="panel"><h2>Python programs</h2><h3>Experiment-4.py</h3><div class="codebox"><div class="codehead"><span>Python</span><button type="button" onclick="copyCode(this)">Copy code</button></div><pre><code>import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.linear_model import LinearRegression
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+
+                     
+X = np.array([1, 2, 3, 4, 5, 6, 7, 8]).reshape(-1, 1)
+y = np.array([35, 40, 50, 55, 60, 68, 75, 82])
+
+                     
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.25, random_state=42
+)
+
+                                    
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+               
+y_pred = model.predict(X_test)
+
+                        
+mae = mean_absolute_error(y_test, y_pred)
+mse = mean_squared_error(y_test, y_pred)
+rmse = np.sqrt(mse)
+r2 = r2_score(y_test, y_pred)
+
+print(&quot;Slope (b1):&quot;, model.coef_[0])
+print(&quot;Intercept (b0):&quot;, model.intercept_)
+print(&quot;\n--- Evaluation Metrics ---&quot;)
+print(f&quot;MAE : {mae:.2f}&quot;)
+print(f&quot;MSE : {mse:.2f}&quot;)
+print(f&quot;RMSE : {rmse:.2f}&quot;)
+print(f&quot;R2 : {r2:.4f}&quot;)
+
+             
+plt.figure(figsize=(7, 5))
+plt.scatter(X, y, color=&quot;blue&quot;, label=&quot;Actual Data&quot;)
+plt.plot(X, model.predict(X), color=&quot;red&quot;, linewidth=2, label=&quot;Regression Line&quot;)
+plt.xlabel(&quot;Study Hours&quot;)
+plt.ylabel(&quot;Exam Score&quot;)
+plt.title(&quot;Study Hours vs Score&quot;)
+plt.legend()
+plt.grid(True, linestyle=&quot;--&quot;, alpha=0.6)
+plt.show()</code></pre></div><h3>Experiment-4_1.py</h3><div class="codebox"><div class="codehead"><span>Python</span><button type="button" onclick="copyCode(this)">Copy code</button></div><pre><code>import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.linear_model import LinearRegression
+from sklearn.preprocessing import PolynomialFeatures
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+
+                               
+area = np.array([500, 750, 1000, 1200, 1500, 1800, 2000, 2300, 2500, 2800])
+bedrooms = np.array([1, 2, 2, 3, 3, 3, 4, 4, 4, 5])
+price = np.array([25, 35, 45, 55, 65, 75, 85, 95, 105, 115])  
+X = area.reshape(-1, 1)
+y = price
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.25, random_state=42
+)
+
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+y_pred = model.predict(X_test)
+
+mae = mean_absolute_error(y_test, y_pred)
+mse = mean_squared_error(y_test, y_pred)
+rmse = np.sqrt(mse)
+r2 = r2_score(y_test, y_pred)
+
+print(&quot;Slope (b1):&quot;, model.coef_[0])
+print(&quot;Intercept (b0):&quot;, model.intercept_)
+print(&quot;\n--- Evaluation Metrics (Simple Linear Regression) ---&quot;)
+print(f&quot;MAE : {mae:.2f}&quot;)
+print(f&quot;MSE : {mse:.2f}&quot;)
+print(f&quot;RMSE : {rmse:.2f}&quot;)
+print(f&quot;R2 : {r2:.4f}&quot;)
+
+plt.figure(figsize=(7, 5))
+plt.scatter(X, y, color=&quot;blue&quot;, label=&quot;Actual Data&quot;)
+plt.plot(X, model.predict(X), color=&quot;red&quot;, linewidth=2, label=&quot;Regression Line&quot;)
+plt.xlabel(&quot;House Area (sq. ft)&quot;)
+plt.ylabel(&quot;Price (Lakhs)&quot;)
+plt.title(&quot;House Area vs Price&quot;)
+plt.legend()
+plt.grid(True, linestyle=&quot;--&quot;, alpha=0.6)
+plt.show()</code></pre></div><h3>Experiment-4_2.py</h3><div class="codebox"><div class="codehead"><span>Python</span><button type="button" onclick="copyCode(this)">Copy code</button></div><pre><code>import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.linear_model import LinearRegression
+from sklearn.preprocessing import PolynomialFeatures
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+
+                               
+area = np.array([500, 750, 1000, 1200, 1500, 1800, 2000, 2300, 2500, 2800])
+bedrooms = np.array([1, 2, 2, 3, 3, 3, 4, 4, 4, 5])
+price = np.array([25, 35, 45, 55, 65, 75, 85, 95, 105, 115])            
+X_multi = np.column_stack((area, bedrooms))
+y = price
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X_multi, y, test_size=0.25, random_state=42
+)
+
+model_multi = LinearRegression()
+model_multi.fit(X_train, y_train)
+
+y_pred_multi = model_multi.predict(X_test)
+
+mae_multi = mean_absolute_error(y_test, y_pred_multi)
+mse_multi = mean_squared_error(y_test, y_pred_multi)
+rmse_multi = np.sqrt(mse_multi)
+r2_multi = r2_score(y_test, y_pred_multi)
+
+print(&quot;Coefficients (Area, Bedrooms):&quot;, model_multi.coef_)
+print(&quot;Intercept:&quot;, model_multi.intercept_)
+print(&quot;\n--- Evaluation Metrics (Multiple Linear Regression) ---&quot;)
+print(f&quot;MAE : {mae_multi:.2f}&quot;)
+print(f&quot;MSE : {mse_multi:.2f}&quot;)
+print(f&quot;RMSE : {rmse_multi:.2f}&quot;)
+print(f&quot;R2 : {r2_multi:.4f}&quot;)</code></pre></div><h3>Experiment-4_3.py</h3><div class="codebox"><div class="codehead"><span>Python</span><button type="button" onclick="copyCode(this)">Copy code</button></div><pre><code>import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.linear_model import LinearRegression
+from sklearn.preprocessing import PolynomialFeatures
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+
+                               
+area = np.array([500, 750, 1000, 1200, 1500, 1800, 2000, 2300, 2500, 2800])
+bedrooms = np.array([1, 2, 2, 3, 3, 3, 4, 4, 4, 5])
+price = np.array([25, 35, 45, 55, 65, 75, 85, 95, 105, 115])            
+poly = PolynomialFeatures(degree=2)
+X_poly = poly.fit_transform(area.reshape(-1, 1))
+y = price
+
+X_train_p, X_test_p, y_train_p, y_test_p = train_test_split(
+    X_poly, y, test_size=0.25, random_state=42
+)
+
+model_poly = LinearRegression()
+model_poly.fit(X_train_p, y_train_p)
+
+y_pred_poly = model_poly.predict(X_test_p)
+r2_poly = r2_score(y_test_p, y_pred_poly)
+
+print(&quot;--- Comparison: Linear vs Polynomial Regression ---&quot;)
+print(f&quot;Linear Regression R2    : {r2:.4f}&quot;)
+print(f&quot;Polynomial Regression R2: {r2_poly:.4f}&quot;)
+
+                       
+X_range = np.linspace(area.min(), area.max(), 100).reshape(-1, 1)
+X_range_poly = poly.transform(X_range)
+y_range_pred = model_poly.predict(X_range_poly)
+
+plt.figure(figsize=(7, 5))
+plt.scatter(area, price, color=&quot;blue&quot;, label=&quot;Actual Data&quot;)
+plt.plot(X_range, y_range_pred, color=&quot;green&quot;, linewidth=2, label=&quot;Polynomial Regression&quot;)
+plt.xlabel(&quot;House Area (sq. ft)&quot;)
+plt.ylabel(&quot;Price (Lakhs)&quot;)
+plt.title(&quot;Polynomial Regression: Area vs Price&quot;)
+plt.legend()
+plt.grid(True, linestyle=&quot;--&quot;, alpha=0.6)
+plt.show()</code></pre></div></section><a class="btn" href="../../index.html">← Back to all experiments</a></main><aside class="side"><strong>In this experiment</strong><a href="#">Overview</a><a href="#">Python programs (4)</a><hr><strong>Other experiments</strong><a href="../experiment-1/index.html">Experiment 1</a><a href="../experiment-2/index.html">Experiment 2</a><a href="../experiment-3/index.html">Experiment 3</a><a href="../experiment-5/index.html">Experiment 5</a><a href="../experiment-6/index.html">Experiment 6</a></aside></div><footer class="footer">Machine Learning Laboratory · Learning through practical experiments</footer><script src="../../assets/site.js"></script></body></html>

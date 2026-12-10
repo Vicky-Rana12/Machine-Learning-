@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Machine Learning Laboratory experiments and Python programs"><title>Experiment 15: Mini-Project / Integrated Case Study | Machine Learning Lab</title><link rel="stylesheet" href="../../assets/style.css"></head><body><header class="top"><a class="brand" href="../../index.html">ML LABORATORY</a><nav><a href="../../index.html">Home</a><a href="../../index.html#repository">Experiments 1–6</a><a href="../../index.html#notebook">Experiments 5–15</a></nav></header><section class="pagehead"><div class="wrap"><div class="crumb"><a href="../../index.html">Home</a> / Notebook experiments / Experiment 15</div><span class="num">NOTEBOOK · EXPERIMENT 15</span><h1>Mini-Project / Integrated Case Study</h1><p>Practical notebook experiment covering mini-project / integrated case study. The code is extracted from your committed script.ipynb notebook.</p></div></section><div class="content"><main class="maincol"><section class="panel"><h2>Overview</h2><p>Practical notebook experiment covering mini-project / integrated case study. The code is extracted from your committed script.ipynb notebook.</p><p class="note">This page is based on the matching section in your original script.ipynb. Notebook code comments have been removed; code statements are preserved.</p></section><section class="panel"><h2>Python code</h2><h3>Code section 1</h3><div class="codebox"><div class="codehead"><span>Python</span><button type="button" onclick="copyCode(this)">Copy code</button></div><pre><code>import pandas as pd
+from sklearn.datasets import load_breast_cancer
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score, f1_score, precision_score, recall_score
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler
+
+
+
+def build_scaled_pipeline(classifier):
+    return Pipeline([
+        (&quot;scaler&quot;, StandardScaler()),
+        (&quot;model&quot;, classifier),
+    ])
+
+
+def compare_models():
+    cancer = load_breast_cancer()
+    features = pd.DataFrame(cancer.data, columns=cancer.feature_names)
+    target = pd.Series(cancer.target, name=&quot;target&quot;)
+    print(f&quot;Dataset Shape: {features.shape}\n&quot;)
+
+    x_train, x_test, y_train, y_test = split_data(features, target)
+
+    models = {
+        &quot;Logistic Regression&quot;: build_scaled_pipeline(
+            LogisticRegression(max_iter=1000, random_state=RANDOM_STATE)
+        ),
+        &quot;KNN&quot;: build_scaled_pipeline(KNeighborsClassifier(n_neighbors=5)),
+        &quot;Random Forest&quot;: RandomForestClassifier(n_estimators=100, random_state=RANDOM_STATE),
+    }
+
+    results = []
+    for name, model in models.items():
+        model.fit(x_train, y_train)
+        predictions = model.predict(x_test)
+        results.append({
+            &quot;Model&quot;: name,
+            &quot;Accuracy&quot;: accuracy_score(y_test, predictions),
+            &quot;Precision&quot;: precision_score(y_test, predictions),
+            &quot;Recall&quot;: recall_score(y_test, predictions),
+            &quot;F1-Score&quot;: f1_score(y_test, predictions),
+        })
+
+    print(&quot;--- Final Model Comparison ---&quot;)
+    print(pd.DataFrame(results).round(4).to_string(index=False))
+
+
+compare_models()</code></pre></div></section><a class="btn" href="../../index.html">← Back to all experiments</a></main><aside class="side"><strong>Notebook experiments</strong><a href="../notebook-experiment-5/index.html">Experiment 5: Logistic Regression</a><a href="../notebook-experiment-6/index.html">Experiment 6: Decision Tree Classification</a><a href="../notebook-experiment-7/index.html">Experiment 7: KNN, Naive Bayes and SVM</a><a href="../notebook-experiment-8/index.html">Experiment 8: K-Means Clustering</a><a href="../notebook-experiment-9/index.html">Experiment 9: Hierarchical Clustering</a><a href="../notebook-experiment-10/index.html">Experiment 10: Principal Component Analysis</a><a href="../notebook-experiment-11/index.html">Experiment 11: Model Evaluation and Cross-Validation</a><a href="../notebook-experiment-12/index.html">Experiment 12: Ensemble Learning</a><a href="../notebook-experiment-13/index.html">Experiment 13: Hyperparameter Tuning using Grid Search</a><a href="../notebook-experiment-14/index.html">Experiment 14: Introduction to Neural Networks</a></aside></div><footer class="footer">Machine Learning Laboratory · Learning through practical experiments</footer><script src="../../assets/site.js"></script></body></html>

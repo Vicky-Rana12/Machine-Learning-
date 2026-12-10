@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Machine Learning Laboratory experiments and Python programs"><title>Experiment 6: Decision Tree Classification | Machine Learning Lab</title><link rel="stylesheet" href="../../assets/style.css"></head><body><header class="top"><a class="brand" href="../../index.html">ML LABORATORY</a><nav><a href="../../index.html">Home</a><a href="../../index.html#repository">Experiments 1–6</a><a href="../../index.html#notebook">Experiments 5–15</a></nav></header><section class="pagehead"><div class="wrap"><div class="crumb"><a href="../../index.html">Home</a> / Notebook experiments / Experiment 6</div><span class="num">NOTEBOOK · EXPERIMENT 6</span><h1>Decision Tree Classification</h1><p>Practical notebook experiment covering decision tree classification. The code is extracted from your committed script.ipynb notebook.</p></div></section><div class="content"><main class="maincol"><section class="panel"><h2>Overview</h2><p>Practical notebook experiment covering decision tree classification. The code is extracted from your committed script.ipynb notebook.</p><p class="note">This page is based on the matching section in your original script.ipynb. Notebook code comments have been removed; code statements are preserved.</p></section><section class="panel"><h2>Python code</h2><h3>Code section 1</h3><div class="codebox"><div class="codehead"><span>Python</span><button type="button" onclick="copyCode(this)">Copy code</button></div><pre><code>import matplotlib.pyplot as plt
+from sklearn.datasets import load_iris
+from sklearn.metrics import accuracy_score
+from sklearn.tree import DecisionTreeClassifier, plot_tree
+
+
+
+def load_iris_split():
+    iris = load_iris()
+    x_train, x_test, y_train, y_test = split_data(iris.data, iris.target)
+    return iris, x_train, x_test, y_train, y_test
+
+
+def draw_tree(model, iris, title):
+    plt.figure(figsize=(14, 8))
+    plot_tree(
+        model,
+        feature_names=iris.feature_names,
+        class_names=iris.target_names,
+        filled=True,
+        rounded=True,
+        fontsize=10,
+    )
+    plt.title(title)
+    plt.show()
+
+
+def demo():
+    iris, x_train, x_test, y_train, y_test = load_iris_split()
+    model = DecisionTreeClassifier(criterion=&quot;gini&quot;, max_depth=3, random_state=RANDOM_STATE)
+    model.fit(x_train, y_train)
+
+    print(f&quot;Accuracy Score: {accuracy_score(y_test, model.predict(x_test)):.4f}&quot;)
+    draw_tree(model, iris, &quot;Decision Tree Visualization (Max Depth = 3)&quot;)
+
+
+def practice_1_compare_depths():
+    _, x_train, x_test, y_train, y_test = load_iris_split()
+
+    for depth in [2, 3, 5, None]:
+        model = DecisionTreeClassifier(max_depth=depth, random_state=RANDOM_STATE)
+        model.fit(x_train, y_train)
+        accuracy = accuracy_score(y_test, model.predict(x_test))
+        print(f&quot;Max Depth = {str(depth):&lt;5} Test Accuracy = {accuracy:.4f}&quot;)
+
+
+def practice_2_entropy_criterion():
+    iris, x_train, x_test, y_train, y_test = load_iris_split()
+    model = DecisionTreeClassifier(criterion=&quot;entropy&quot;, max_depth=3, random_state=RANDOM_STATE)
+    model.fit(x_train, y_train)
+
+    print(f&quot;Accuracy Score (Entropy): {accuracy_score(y_test, model.predict(x_test)):.4f}&quot;)
+    draw_tree(model, iris, &quot;Decision Tree using Entropy (Max Depth = 3)&quot;)
+
+
+def practice_3_accuracy_versus_depth():
+    _, x_train, x_test, y_train, y_test = load_iris_split()
+    depths = range(1, 11)
+    train_accuracies = []
+    test_accuracies = []
+
+    for depth in depths:
+        model = DecisionTreeClassifier(max_depth=depth, random_state=RANDOM_STATE)
+        model.fit(x_train, y_train)
+        train_accuracies.append(model.score(x_train, y_train))
+        test_accuracies.append(model.score(x_test, y_test))
+        print(f&quot;Depth {depth:&lt;3} Train = {train_accuracies[-1]:.4f}  Test = {test_accuracies[-1]:.4f}&quot;)
+
+    plt.figure(figsize=(7, 5))
+    plt.plot(depths, train_accuracies, marker=&quot;o&quot;, label=&quot;Training Accuracy&quot;)
+    plt.plot(depths, test_accuracies, marker=&quot;s&quot;, label=&quot;Testing Accuracy&quot;)
+    plt.xlabel(&quot;Tree Depth&quot;)
+    plt.ylabel(&quot;Accuracy&quot;)
+    plt.title(&quot;Accuracy vs Tree Depth&quot;)
+    plt.legend()
+    plt.grid(True)
+    plt.show()
+
+
+demo()
+practice_1_compare_depths()
+practice_2_entropy_criterion()
+practice_3_accuracy_versus_depth()</code></pre></div></section><a class="btn" href="../../index.html">← Back to all experiments</a></main><aside class="side"><strong>Notebook experiments</strong><a href="../notebook-experiment-5/index.html">Experiment 5: Logistic Regression</a><a href="../notebook-experiment-7/index.html">Experiment 7: KNN, Naive Bayes and SVM</a><a href="../notebook-experiment-8/index.html">Experiment 8: K-Means Clustering</a><a href="../notebook-experiment-9/index.html">Experiment 9: Hierarchical Clustering</a><a href="../notebook-experiment-10/index.html">Experiment 10: Principal Component Analysis</a><a href="../notebook-experiment-11/index.html">Experiment 11: Model Evaluation and Cross-Validation</a><a href="../notebook-experiment-12/index.html">Experiment 12: Ensemble Learning</a><a href="../notebook-experiment-13/index.html">Experiment 13: Hyperparameter Tuning using Grid Search</a><a href="../notebook-experiment-14/index.html">Experiment 14: Introduction to Neural Networks</a><a href="../notebook-experiment-15/index.html">Experiment 15: Mini-Project / Integrated Case Study</a></aside></div><footer class="footer">Machine Learning Laboratory · Learning through practical experiments</footer><script src="../../assets/site.js"></script></body></html>

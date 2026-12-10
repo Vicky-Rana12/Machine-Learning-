@@ -1,0 +1,105 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Machine Learning Laboratory experiments and Python programs"><title>Experiment 8: K-Means Clustering | Machine Learning Lab</title><link rel="stylesheet" href="../../assets/style.css"></head><body><header class="top"><a class="brand" href="../../index.html">ML LABORATORY</a><nav><a href="../../index.html">Home</a><a href="../../index.html#repository">Experiments 1–6</a><a href="../../index.html#notebook">Experiments 5–15</a></nav></header><section class="pagehead"><div class="wrap"><div class="crumb"><a href="../../index.html">Home</a> / Notebook experiments / Experiment 8</div><span class="num">NOTEBOOK · EXPERIMENT 8</span><h1>K-Means Clustering</h1><p>Practical notebook experiment covering k-means clustering. The code is extracted from your committed script.ipynb notebook.</p></div></section><div class="content"><main class="maincol"><section class="panel"><h2>Overview</h2><p>Practical notebook experiment covering k-means clustering. The code is extracted from your committed script.ipynb notebook.</p><p class="note">This page is based on the matching section in your original script.ipynb. Notebook code comments have been removed; code statements are preserved.</p></section><section class="panel"><h2>Python code</h2><h3>Code section 1</h3><div class="codebox"><div class="codehead"><span>Python</span><button type="button" onclick="copyCode(this)">Copy code</button></div><pre><code>import os
+
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+from sklearn.cluster import KMeans
+from sklearn.datasets import load_wine
+from sklearn.metrics import silhouette_score
+from sklearn.preprocessing import StandardScaler
+
+
+MALL_CUSTOMERS_FILE = &quot;Mall_Customers.csv&quot;
+MALL_COLUMNS = [&quot;Annual Income (k$)&quot;, &quot;Spending Score (1-100)&quot;]
+
+
+def build_kmeans(cluster_count):
+    return KMeans(n_clusters=cluster_count, random_state=RANDOM_STATE, n_init=10)
+
+
+def load_scaled_wine_features():
+    wine = load_wine()
+    return wine, StandardScaler().fit_transform(wine.data[:, [0, 9]])
+
+
+def plot_elbow(scaled_features, max_clusters, title, figure_size):
+    cluster_counts = range(1, max_clusters + 1)
+    inertias = [build_kmeans(k).fit(scaled_features).inertia_ for k in cluster_counts]
+
+    plt.figure(figsize=figure_size)
+    plt.plot(cluster_counts, inertias, marker=&quot;o&quot;, linestyle=&quot;--&quot;, color=&quot;b&quot;)
+    plt.xlabel(&quot;Number of Clusters (K)&quot;)
+    plt.ylabel(&quot;Inertia (WCSS)&quot;)
+    plt.title(title)
+    plt.grid(True)
+    plt.show()
+
+
+def demo():
+    wine, scaled_features = load_scaled_wine_features()
+    plot_elbow(scaled_features, 8, &quot;Elbow Method for Optimal K&quot;, (7, 4))
+
+    kmeans = build_kmeans(3)
+    labels = kmeans.fit_predict(scaled_features)
+
+    plt.figure(figsize=(7, 5))
+    plt.scatter(scaled_features[:, 0], scaled_features[:, 1], c=labels, cmap=&quot;viridis&quot;, edgecolor=&quot;k&quot;)
+    plt.scatter(
+        kmeans.cluster_centers_[:, 0],
+        kmeans.cluster_centers_[:, 1],
+        s=200, c=&quot;red&quot;, marker=&quot;X&quot;, label=&quot;Centroids&quot;,
+    )
+    plt.xlabel(wine.feature_names[0])
+    plt.ylabel(wine.feature_names[9])
+    plt.title(&quot;K-Means Clustering (K=3)&quot;)
+    plt.legend()
+    plt.show()
+
+
+def load_mall_customers():
+    if os.path.exists(MALL_CUSTOMERS_FILE):
+        return pd.read_csv(MALL_CUSTOMERS_FILE)
+
+    print(&quot;Mall_Customers.csv not found: using SYNTHETIC sample data&quot;)
+    generator = np.random.default_rng(RANDOM_STATE)
+    group_centres = [(25, 20), (25, 80), (55, 50), (90, 20), (90, 80)]
+    points = np.vstack([generator.normal(centre, 7, size=(40, 2)) for centre in group_centres])
+    return pd.DataFrame(points, columns=MALL_COLUMNS)
+
+
+def practice_1_mall_customer_segments():
+    customers = load_mall_customers()
+    scaler = StandardScaler()
+    scaled_features = scaler.fit_transform(customers[MALL_COLUMNS])
+
+    plot_elbow(scaled_features, 10, &quot;Elbow Method - Mall Customers&quot;, (7, 4))
+
+    kmeans = build_kmeans(5)
+    customers[&quot;Cluster&quot;] = kmeans.fit_predict(scaled_features)
+    centres = scaler.inverse_transform(kmeans.cluster_centers_)
+
+    plt.figure(figsize=(7, 5))
+    plt.scatter(
+        customers[MALL_COLUMNS[0]], customers[MALL_COLUMNS[1]],
+        c=customers[&quot;Cluster&quot;], cmap=&quot;viridis&quot;, edgecolor=&quot;k&quot;,
+    )
+    plt.scatter(centres[:, 0], centres[:, 1], s=200, c=&quot;red&quot;, marker=&quot;X&quot;, label=&quot;Centroids&quot;)
+    plt.xlabel(MALL_COLUMNS[0])
+    plt.ylabel(MALL_COLUMNS[1])
+    plt.title(&quot;Customer Segments&quot;)
+    plt.legend()
+    plt.show()
+
+
+def practice_2_silhouette_scores():
+    _, scaled_features = load_scaled_wine_features()
+
+    for cluster_count in [2, 3, 4, 5]:
+        labels = build_kmeans(cluster_count).fit_predict(scaled_features)
+        score = silhouette_score(scaled_features, labels)
+        print(f&quot;K = {cluster_count}  Silhouette Score = {score:.4f}&quot;)
+
+
+demo()
+practice_1_mall_customer_segments()
+practice_2_silhouette_scores()</code></pre></div></section><a class="btn" href="../../index.html">← Back to all experiments</a></main><aside class="side"><strong>Notebook experiments</strong><a href="../notebook-experiment-5/index.html">Experiment 5: Logistic Regression</a><a href="../notebook-experiment-6/index.html">Experiment 6: Decision Tree Classification</a><a href="../notebook-experiment-7/index.html">Experiment 7: KNN, Naive Bayes and SVM</a><a href="../notebook-experiment-9/index.html">Experiment 9: Hierarchical Clustering</a><a href="../notebook-experiment-10/index.html">Experiment 10: Principal Component Analysis</a><a href="../notebook-experiment-11/index.html">Experiment 11: Model Evaluation and Cross-Validation</a><a href="../notebook-experiment-12/index.html">Experiment 12: Ensemble Learning</a><a href="../notebook-experiment-13/index.html">Experiment 13: Hyperparameter Tuning using Grid Search</a><a href="../notebook-experiment-14/index.html">Experiment 14: Introduction to Neural Networks</a><a href="../notebook-experiment-15/index.html">Experiment 15: Mini-Project / Integrated Case Study</a></aside></div><footer class="footer">Machine Learning Laboratory · Learning through practical experiments</footer><script src="../../assets/site.js"></script></body></html>
